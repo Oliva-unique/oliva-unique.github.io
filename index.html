@@ -9,220 +9,490 @@
 <meta property="og:description" content="뮤지컬 영어부터 문법·내신까지, 아이마다 다른 속도의 영어 수업.">
 <meta name="theme-color" content="#1B441E">
 <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- Redesign pass: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
 <style>
 @font-face{font-family:'Gumi';src:url(assets/gumi.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Omyu';src:url(assets/omyu.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'GiantsInline';src:url(assets/giants-in.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Wonderline';src:url(assets/wonder.woff2) format('woff2');font-display:swap}
-body{margin:0;background:#FDFCF4}
-h1,h2,h3,strong,b,summary,dt{font-family:Gumi;font-weight:400}
-a{color:#1B441E}a:hover{color:#0F2A12}
 
-@media (max-width:640px){
-h1{font-size:40px!important}
-h2{font-size:30px!important}
-header nav{gap:16px!important;font-size:15px!important}
-.hero-art{min-height:340px!important}
-.hero-art>div{width:280px!important;height:280px!important}
-.hero-art>span{font-size:18px!important}
-.strip{font-size:22px!important}
-section{padding-left:20px!important;padding-right:20px!important}
+:root{
+  /* board green, the brand */
+  --green:#1B441E;
+  --green-deep:#12301A;
+  --green-2:#2A5530;
+  --green-3:#3C6A42;
+  /* paper ramp */
+  --paper:#FDFCF4;
+  --raised:#FFFFFF;
+  --sage:#E6EBDA;
+  --ink:#17261A;
+  --text-2:#3D4A40;
+  --muted:#6A746B;
+  --line:rgba(23,38,26,.10);
+  --line-strong:rgba(23,38,26,.18);
+  /* signature */
+  --marker:#F2DF74;
+  /* grade dots, used only to tell grades apart */
+  --g-low:#E3A3AC;
+  --g-up:#E2C34B;
+  --g-mid:#97AE7F;
+  --g-high:#97B0CE;
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:'Gumi',Pretendard Variable,Pretendard,sans-serif;
+  --body:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
 }
+
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;color:var(--green);text-wrap:balance}
+p{margin:0}
+a{color:var(--green);text-underline-offset:4px;transition:color 160ms var(--ease)}
+a:hover{color:var(--green-deep)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+img{display:block}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* signature: one highlighter stroke per heading */
+.mark{background:linear-gradient(transparent 60%,var(--marker) 60%,var(--marker) 92%,transparent 92%);padding:0 2px}
+
+/* placeholders the academy still needs to fill */
+.todo{color:var(--muted);border-bottom:1px dashed var(--line-strong)}
+.slot{border:1.5px dashed var(--line-strong);border-radius:16px;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.5;padding:16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:12px;font-family:var(--display);font-size:18px;text-decoration:none;transition:background-color 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease),transform 120ms var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green);color:var(--paper)}
+.btn-primary:hover{background:var(--green-deep);color:var(--paper)}
+.btn-ghost{color:var(--green);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.btn-ghost:hover{background:var(--sage);color:var(--green)}
+.on-green .btn-primary{background:var(--paper);color:var(--green)}
+.on-green .btn-primary:hover{background:#FFFFFF;color:var(--green-deep)}
+.on-green .btn-ghost{color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(253,252,244,.35)}
+.on-green .btn-ghost:hover{background:rgba(253,252,244,.08);color:var(--paper)}
+
+/* header */
+header{position:relative;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img:first-child{width:44px;height:44px}
+.brand img:last-child{height:20px}
+.nav{display:flex;align-items:center;gap:28px;font-size:16px}
+.nav a{text-decoration:none;color:var(--text-2)}
+.nav a:hover{color:var(--green)}
+.nav .btn{height:40px;padding:0 18px;font-size:16px;color:var(--paper)}
+.menu{display:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding:40px 0 96px}
+.hero-text{display:flex;flex-direction:column;gap:24px;animation:rise 480ms var(--ease) both}
+.where{font-size:16px;color:var(--muted);display:flex;gap:12px;align-items:center}
+.where b{font-weight:500;color:var(--green)}
+.where i{width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
+.hero h1{font-size:64px;line-height:1.2;letter-spacing:-.02em}
+.hero p{font-size:19px;color:var(--text-2);max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:8px}
+
+/* hero moment: the Friday report on a chalkboard */
+.board{position:relative;background:var(--green);border-radius:20px;min-height:560px;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;padding:72px 32px 0;animation:rise 480ms 60ms var(--ease) both}
+.chalk{position:absolute;top:24px;left:32px;font-family:Wonderline;font-size:44px;line-height:1;color:rgba(253,252,244,.78);transform:rotate(-4deg)}
+.chalk-note{position:absolute;top:40px;right:32px;font-size:14px;color:rgba(253,252,244,.6)}
+.phone{position:relative;width:320px;background:#0E1A10;border-radius:44px 44px 0 0;padding:12px 12px 0;box-shadow:0 24px 48px rgba(0,0,0,.28)}
+.screen{background:var(--paper);border-radius:32px 32px 0 0;padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px;min-height:460px}
+.notch{width:96px;height:24px;border-radius:12px;background:#0E1A10;margin:0 auto 4px}
+.r-head{display:flex;justify-content:space-between;align-items:baseline}
+.r-head span{font-size:13px;color:var(--muted)}
+.r-title{font-family:var(--display);font-size:22px;color:var(--green);line-height:1.3}
+.r-kid{display:flex;align-items:center;gap:12px;padding:12px;background:var(--raised);border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.r-kid .av{width:36px;height:36px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-family:var(--display);color:var(--green);font-size:16px}
+.r-kid b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.r-kid small{font-size:13px;color:var(--muted)}
+.r-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--raised);border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.r-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;font-size:14px;line-height:1.4}
+.r-list li+li{border-top:1px solid var(--line)}
+.r-list .k{color:var(--muted);flex:none}
+.r-list .v{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.ok{display:inline-flex;align-items:center;gap:4px;color:var(--green)}
+.ok svg{width:16px;height:16px}
+.r-note{font-size:14px;line-height:1.6;color:var(--text-2);padding:12px;border-radius:12px;background:var(--sage)}
+.r-note b{display:block;font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px}
+
+/* keyword strip */
+.strip{background:var(--green);color:rgba(253,252,244,.92);font-family:var(--display);font-size:22px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:center;padding-top:24px;padding-bottom:24px}
+.strip i{width:4px;height:4px;border-radius:50%;background:rgba(253,252,244,.4)}
+
+/* sections */
+section{padding:96px 0}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.head h2,.split h2{font-size:44px;line-height:1.3;letter-spacing:-.01em}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.head-row .head{margin:0}
+.more{font-family:var(--display);font-size:18px;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.more svg{width:18px;height:18px;transition:transform 160ms var(--ease)}
+.more:hover svg{transform:translateX(2px)}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+#about{padding-bottom:48px}
+#about .slot{min-height:120px;justify-content:flex-start;text-align:left;padding:20px 24px}
+
+/* classes */
+#classes{padding-top:48px}
+.classes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cls{background:var(--raised);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1px var(--line)}
+.cls-top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--muted)}
+.grade{display:inline-flex;align-items:center;gap:8px;color:var(--text-2);font-weight:500}
+.grade i{width:8px;height:8px;border-radius:50%}
+.num{font-variant-numeric:tabular-nums}
+.cls h3{font-size:24px;line-height:1.35;padding-top:12px}
+.cls p{font-size:16px;line-height:1.7;color:var(--text-2)}
+.cls.empty{background:transparent;box-shadow:none;border:1.5px dashed var(--line-strong)}
+
+/* care */
+.care{background:var(--sage)}
+.cares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cares>div{background:var(--paper);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--sage);display:flex;align-items:center;justify-content:center;color:var(--green);margin-bottom:8px}
+.ico svg{width:20px;height:20px}
+.cares h3{font-size:22px;line-height:1.35}
+.cares p{font-size:16px;color:var(--text-2)}
+
+/* stage */
+.stage{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:20px}
+.video{position:relative;border-radius:16px;background:var(--green);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:20px 24px;min-height:200px;overflow:hidden}
+.video:first-child{grid-row:span 2;min-height:420px}
+.video:nth-child(2){background:var(--green-2)}
+.video:nth-child(3){background:var(--green-3)}
+.play{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(253,252,244,.14);display:flex;align-items:center;justify-content:center}
+.video:first-child .play{width:72px;height:72px;margin:-36px 0 0 -36px}
+.play svg{width:22px;height:22px;margin-left:3px}
+.video b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.35}
+.video:first-child b{font-size:26px}
+.video small{font-size:14px;color:rgba(253,252,244,.6)}
+
+/* news */
+.news-bg{background:var(--raised)}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.news a{text-decoration:none;color:var(--ink);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 0 0 1px var(--line);background:var(--paper);transition:background-color 160ms var(--ease),box-shadow 160ms var(--ease)}
+.news a:hover{box-shadow:inset 0 0 0 1px var(--line-strong);background:#FAF8EC}
+.news a.lead{background:var(--marker);box-shadow:none}
+.news a.lead:hover{background:#EDD862}
+.news .kind{font-size:14px;color:var(--muted);font-weight:500}
+.news a.lead .kind{color:rgba(23,38,26,.62)}
+.news strong{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.35;color:var(--green)}
+.news span{font-size:16px;line-height:1.6;color:var(--text-2)}
+.news a.lead .todo{color:rgba(23,38,26,.62);border-color:rgba(23,38,26,.3)}
+
+/* app */
+.app{background:var(--green);color:var(--paper)}
+.app .wrap{display:flex;align-items:center;justify-content:space-between;gap:48px;flex-wrap:wrap}
+.app-text{display:flex;flex-direction:column;gap:16px;flex:1 1 440px}
+.app h2{font-size:44px;line-height:1.3;color:var(--paper)}
+.app p{color:rgba(253,252,244,.8)}
+.app .actions{padding-top:8px}
+.qr{width:168px;height:168px;border-color:rgba(253,252,244,.3);color:rgba(253,252,244,.6);border-radius:16px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
+.visit-text{display:flex;flex-direction:column;gap:24px}
+.visit h2{font-size:44px;line-height:1.3}
+dl{margin:0;display:grid;grid-template-columns:96px 1fr;font-size:17px;line-height:1.6}
+dt,dd{padding:12px 0;border-top:1px solid var(--line);margin:0}
+dt{color:var(--muted)}
+dd a{font-variant-numeric:tabular-nums}
+.map{min-height:400px;border-radius:20px;background:var(--sage);border:none}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+footer img{height:80px}
+footer nav{display:flex;flex-wrap:wrap;gap:24px;font-size:15px;color:var(--muted)}
+footer nav a{color:var(--text-2)}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+  .classes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero h1{font-size:52px}
+}
+@media (max-width:880px){
+  .hero,.split,.visit{grid-template-columns:1fr}
+  .hero{gap:40px;padding:24px 0 64px}
+  .board{min-height:520px}
+  .cares,.news{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr;grid-template-rows:none}
+  .video:first-child{grid-row:auto;min-height:280px}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;height:40px;padding:0 16px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary svg{width:18px;height:18px}
+  .menu[open] .sheet{animation:drop 180ms var(--ease) both}
+  .sheet{position:absolute;right:0;top:48px;width:220px;background:var(--raised);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.08);padding:8px;display:flex;flex-direction:column}
+  .sheet a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:16px}
+  .sheet a:hover{background:var(--sage)}
+  .sheet a.cta{margin-top:4px;background:var(--green);color:var(--paper);font-family:var(--display)}
+}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .bar{height:72px}
+  .brand img:first-child{width:40px;height:40px}
+  .brand img:last-child{height:16px}
+  .hero h1{font-size:40px}
+  .hero p{font-size:17px}
+  .head h2,.split h2,.app h2,.visit h2{font-size:32px}
+  section{padding:64px 0}
+  #about{padding-bottom:32px}
+  #classes{padding-top:32px}
+  .classes{grid-template-columns:1fr}
+  .board{min-height:auto;padding:72px 20px 0}
+  .chalk{left:20px;font-size:36px}
+  .chalk-note{right:20px}
+  .phone{width:280px}
+  .screen{min-height:0}
+  .strip{font-size:18px}
+  .strip .wrap{gap:4px 20px}
+  .strip i{display:none}
+  .btn{height:48px;padding:0 20px;font-size:17px}
+  .actions .btn{flex:1 1 auto}
+  dl{grid-template-columns:80px 1fr}
+  .map{min-height:280px}
+  footer img{height:64px}
+}
 </style>
 </head>
 <body>
-<div style="font-family: Omyu, sans-serif; color: #17261A; background: #FDFCF4; min-height: 100vh; word-break: keep-all">
 
-<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-  <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
-    <img src="assets/emblem.svg" alt="유니크잉글리쉬 엠블럼" style="width: 52px; height: 52px">
-    <img src="assets/wordmark.svg" alt="UNIQUE ENGLISH" style="height: 22px">
-  </a>
-  <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 17px">
-    <a href="#about" style="text-decoration: none">학원 소개</a>
-    <a href="#classes" style="text-decoration: none">수업 안내</a>
-    <a href="#stage" style="text-decoration: none">뮤지컬 무대</a>
-    <a href="#news" style="text-decoration: none">소식 · 특강</a>
-    <a href="app.html" style="text-decoration: none">유니크 앱</a>
-    <a href="#visit" style="text-decoration: none; background: #1B441E; color: #FDFCF4; padding: 12px 22px; border-radius: 999px; font-family: Gumi; font-weight: 400">상담 신청</a>
-  </nav>
+<header class="wrap">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="유니크잉글리쉬 처음으로">
+      <img src="assets/emblem.svg" alt="">
+      <img src="assets/wordmark.svg" alt="UNIQUE ENGLISH">
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">학원 소개</a>
+      <a href="#classes">수업 안내</a>
+      <a href="#stage">뮤지컬 무대</a>
+      <a href="#news">소식 · 특강</a>
+      <a href="app.html">유니크 앱</a>
+      <a class="btn btn-primary" href="#visit">상담 신청</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>메뉴</summary>
+      <div class="sheet">
+        <a href="#about">학원 소개</a>
+        <a href="#classes">수업 안내</a>
+        <a href="#stage">뮤지컬 무대</a>
+        <a href="#news">소식 · 특강</a>
+        <a href="app.html">유니크 앱</a>
+        <a class="cta" href="#visit">상담 신청</a>
+      </div>
+    </details>
+  </div>
 </header>
 
-<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-  <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
-      <span style="font-family: GiantsInline; font-size: 22px; color: #1B441E; letter-spacing: .04em">UNIQUE ENGLISH · 사직</span>
-      <span style="font-family: Omyu; font-size: 20px; background: #F4CFD3; color: #5A1F2A; padding: 4px 14px; border-radius: 999px; transform: rotate(-3deg)">초등부터 고등까지</span>
-    </div>
-    <h1 style="margin: 0; font-size: 64px; line-height: 1.22; font-family: Gumi; font-weight: 400; color: #1B441E; letter-spacing: -.02em">아이마다 다른 속도,<br><span style="background: linear-gradient(transparent 58%, #F2DF74 58%)">하나뿐인</span> 영어 수업</h1>
-    <p style="margin: 0; font-size: 19px; line-height: 1.8; max-width: 560px; color: #33443A">노래와 무대로 시작해서, 문법과 내신까지. 매주 아이가 무엇을 배웠는지 리포트로 보내 드리고, 원장 선생님이 직접 상담합니다.</p>
-    <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center">
-      <a href="#visit" style="text-decoration: none; background: #1B441E; color: #FDFCF4; padding: 18px 30px; border-radius: 999px; font-size: 18px; font-family: Gumi; font-weight: 400">상담 신청하기</a>
-      <a href="#classes" style="text-decoration: none; border: 2px solid #1B441E; padding: 16px 28px; border-radius: 999px; font-size: 18px; font-family: Gumi; font-weight: 400">수업 안내 보기</a>
-      <span style="font-family: Wonderline; font-size: 44px; color: #1B441E; margin-left: 8px; transform: rotate(-6deg)">be unique</span>
-    </div>
-  </div>
-  <div class="hero-art" style="flex: 1 1 380px; display: flex; justify-content: center; position: relative; min-height: 440px; align-items: center">
-    <div style="width: 400px; height: 400px; max-width: 100%; border-radius: 50%; background: #DCE5C9; display: flex; align-items: center; justify-content: center">
-      <img src="assets/emblem.svg" alt="유니크잉글리쉬 원형 로고" style="width: 74%; height: auto">
-    </div>
-    <span style="position: absolute; top: 18px; left: 0; font-family: Omyu; font-size: 22px; background: #FFFFFF; border: 2px solid #1B441E; padding: 8px 16px; border-radius: 16px; transform: rotate(-5deg)">뮤지컬로 시작해요</span>
-    <span style="position: absolute; bottom: 72px; right: -14px; font-family: Omyu; font-size: 22px; background: #F2DF74; padding: 8px 16px; border-radius: 16px; transform: rotate(4deg)">매주 금요일 위클리 리포트</span>
-    <span style="position: absolute; bottom: 20px; left: 30px; font-family: Omyu; font-size: 22px; background: #F4CFD3; color: #5A1F2A; padding: 8px 16px; border-radius: 16px; transform: rotate(-2deg)">원장 1:1 자가진단 상담</span>
-  </div>
-</section>
-
-<div class="strip" style="background: #1B441E; color: #FDFCF4; padding: 20px 32px; overflow: hidden; white-space: nowrap; font-family: GiantsInline; font-size: 30px; letter-spacing: .05em">MUSICAL ✦ SCREEN ENGLISH ✦ GRAMMAR ✦ 내신 대비 ✦ WEEKLY REPORT ✦ MUSICAL ✦ SCREEN ENGLISH ✦ GRAMMAR</div>
-
-<section id="about" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
-  <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
-    <span style="font-family: Omyu; font-size: 22px; color: #3E6B43">우리 학원은요</span>
-    <h2 style="margin: 0; font-size: 44px; line-height: 1.3; color: #1B441E">배운 걸 보여 주고,<br>함께 확인하는 학원</h2>
-  </div>
-  <p style="flex: 1 1 420px; margin: 0; font-size: 18px; line-height: 1.85; color: #33443A">[학원 소개 두세 줄 — 원장님 인사말이나 교육 철학을 넣어 주세요. 예: 몇 년째 사직에서, 어떤 아이들과, 어떤 마음으로 수업하는지.]</p>
-</section>
-
-<section id="classes" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 96px">
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px">
-    <article style="background: #FFFFFF; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; border: 2px solid #1B441E">
-      <span style="font-family: GiantsInline; font-size: 52px; color: #1B441E; line-height: 1">01</span>
-      <span style="font-family: Omyu; font-size: 19px; background: #F4CFD3; color: #5A1F2A; padding: 3px 12px; border-radius: 999px; align-self: flex-start">초등 저학년</span>
-      <h3 style="margin: 0; font-size: 26px; color: #1B441E">뮤지컬 영어</h3>
-      <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #33443A">노래·대사·율동으로 영어에 익숙해지는 반. Lv1부터 Lv3까지, 학기 끝엔 무대에 올라요.</p>
-    </article>
-    <article style="background: #FFFFFF; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; border: 2px solid #1B441E">
-      <span style="font-family: GiantsInline; font-size: 52px; color: #1B441E; line-height: 1">02</span>
-      <span style="font-family: Omyu; font-size: 19px; background: #F2DF74; padding: 3px 12px; border-radius: 999px; align-self: flex-start">초등 고학년</span>
-      <h3 style="margin: 0; font-size: 26px; color: #1B441E">스크린 잉글리쉬 · 단원 진도</h3>
-      <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #33443A">영상으로 듣고 말하고, 교재 단원 진도로 읽기·쓰기를 다지는 반. Basic · Intermediate.</p>
-    </article>
-    <article style="background: #FFFFFF; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; border: 2px solid #1B441E">
-      <span style="font-family: GiantsInline; font-size: 52px; color: #1B441E; line-height: 1">03</span>
-      <span style="font-family: Omyu; font-size: 19px; background: #DCE5C9; padding: 3px 12px; border-radius: 999px; align-self: flex-start">중등</span>
-      <h3 style="margin: 0; font-size: 26px; color: #1B441E">문법 · 내신 대비</h3>
-      <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #33443A">평소엔 Grammar Inside로 문법을, 시험 기간엔 교과서별로 반을 나눠 내신을 준비해요.</p>
-    </article>
-    <article style="background: #FFFFFF; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; border: 2px dashed #3E6B43">
-      <span style="font-family: GiantsInline; font-size: 52px; color: #1B441E; line-height: 1">04</span>
-      <span style="font-family: Omyu; font-size: 19px; background: #E7EEF6; color: #1F3550; padding: 3px 12px; border-radius: 999px; align-self: flex-start">고등</span>
-      <h3 style="margin: 0; font-size: 26px; color: #1B441E">[고등반 이름]</h3>
-      <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #33443A">[고등반 소개 — 학력평가 분석, 부교재 대비 등 실제 운영 내용을 넣어 주세요.]</p>
-    </article>
-  </div>
-</section>
-
-<section style="background: #DCE5C9; padding: 96px 32px">
-  <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
-    <div style="display: flex; flex-direction: column; gap: 12px">
-      <span style="font-family: Omyu; font-size: 22px; color: #3E6B43">유니크만의 세 가지</span>
-      <h2 style="margin: 0; font-size: 44px; color: #1B441E">수업이 끝나도 이어지는 관리</h2>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px">
-      <div style="background: #FDFCF4; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: GiantsInline; font-size: 24px; color: #3E6B43">WEEKLY</span>
-        <h3 style="margin: 0; font-size: 24px; color: #1B441E">매주 금요일, 위클리 리포트</h3>
-        <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #33443A">그 주에 배운 진도와 숙제, 과제 완료 여부를 학부모님 휴대폰으로 보내 드려요.</p>
+<main>
+<div class="wrap">
+  <div id="top" class="hero">
+    <div class="hero-text">
+      <div class="where"><b>사직</b><i></i>초등부터 고등까지</div>
+      <h1>아이마다 다른 속도,<br><span class="mark">하나뿐인</span> 영어 수업</h1>
+      <p>노래와 무대로 시작해서, 문법과 내신까지. 매주 아이가 무엇을 배웠는지 리포트로 보내 드리고, 원장 선생님이 직접 상담합니다.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#visit">상담 신청하기</a>
+        <a class="btn btn-ghost" href="#classes">수업 안내 보기</a>
       </div>
-      <div style="background: #FDFCF4; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: GiantsInline; font-size: 24px; color: #3E6B43">CHECK-UP</span>
-        <h3 style="margin: 0; font-size: 24px; color: #1B441E">자가진단 + 원장 상담</h3>
-        <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #33443A">초5 이상은 학기마다 스스로 공부 습관을 진단하고, 그 결과로 원장 선생님과 1:1 상담해요.</p>
-      </div>
-      <div style="background: #FDFCF4; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: GiantsInline; font-size: 24px; color: #3E6B43">APP</span>
-        <h3 style="margin: 0; font-size: 24px; color: #1B441E">유니크 앱 하나로</h3>
-        <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #33443A">리포트, 숙제 안내, 상담 소식을 앱 하나에서 확인해요. 아이폰 · 갤럭시 모두.</p>
+    </div>
+
+    <div class="board" aria-label="위클리 리포트 예시 화면">
+      <span class="chalk" aria-hidden="true">be unique</span>
+      <span class="chalk-note">위클리 리포트 예시</span>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="r-head"><span>유니크 앱</span><span>금요일 오후 6:00</span></div>
+          <div class="r-title">12월 2주차 위클리 리포트</div>
+          <div class="r-kid">
+            <div class="av">하</div>
+            <div><b>김하윤</b><small>뮤지컬 영어 Lv2 · 화목반</small></div>
+          </div>
+          <ul class="r-list">
+            <li><span class="k">진도</span><span class="v">Unit 7 · 겨울 발표곡 2절</span></li>
+            <li><span class="k">숙제</span><span class="v ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3개 중 3개 완료</span></li>
+            <li><span class="k">단어 테스트</span><span class="v">18 / 20</span></li>
+            <li><span class="k">다음 주</span><span class="v">대사 암기 · 리허설</span></li>
+          </ul>
+          <div class="r-note"><b>선생님 한마디</b>이번 주 대사를 끝까지 외워 왔어요. 발음이 많이 또렷해졌어요.</div>
+        </div>
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<section id="stage" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 36px">
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-    <div style="display: flex; flex-direction: column; gap: 10px">
-      <span style="font-family: Wonderline; font-size: 52px; color: #1B441E; line-height: 1">On Stage</span>
-      <h2 style="margin: 0; font-size: 40px; color: #1B441E">뮤지컬 무대 모아 보기</h2>
-    </div>
-    <a href="https://oliva-unique.github.io/musical/" style="font-size: 18px; font-family: Gumi; font-weight: 400">전체 영상 보기 →</a>
-  </div>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-    <div style="aspect-ratio: 16 / 10; border-radius: 24px; background: #1B441E; color: #FDFCF4; display: flex; align-items: flex-end; padding: 22px; box-sizing: border-box; font-family: Omyu; font-size: 22px">[2026 할로윈 뮤지컬 영상]</div>
-    <div style="aspect-ratio: 16 / 10; border-radius: 24px; background: #3E6B43; color: #FDFCF4; display: flex; align-items: flex-end; padding: 22px; box-sizing: border-box; font-family: Omyu; font-size: 22px">[Lv2 발표회 영상]</div>
-    <div style="aspect-ratio: 16 / 10; border-radius: 24px; background: #F4CFD3; color: #5A1F2A; display: flex; align-items: flex-end; padding: 22px; box-sizing: border-box; font-family: Omyu; font-size: 22px">[Lv3 발표회 영상]</div>
+<div class="strip" aria-label="수업 과정">
+  <div class="wrap">뮤지컬 영어<i></i>스크린 잉글리쉬<i></i>문법<i></i>내신 대비<i></i>위클리 리포트</div>
+</div>
+
+<section id="about">
+  <div class="wrap split">
+    <h2>배운 걸 <span class="mark">보여 주고</span>,<br>함께 확인하는 학원</h2>
+    <div class="slot">학원 소개 두세 줄이 들어갈 자리 — 원장님 인사말이나 교육 철학. 몇 년째 사직에서, 어떤 아이들과, 어떤 마음으로 수업하는지</div>
   </div>
 </section>
 
-<section id="news" style="background: #FFFFFF; padding: 96px 32px">
-  <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
-    <div style="display: flex; flex-direction: column; gap: 10px">
-      <span style="font-family: Omyu; font-size: 22px; color: #3E6B43">놓치지 마세요</span>
-      <h2 style="margin: 0; font-size: 40px; color: #1B441E">소식 · 특강 · 설명회</h2>
+<section id="classes">
+  <div class="wrap">
+    <div class="classes">
+      <article class="cls">
+        <div class="cls-top"><span class="grade"><i style="background:var(--g-low)"></i>초등 저학년</span><span class="num">01</span></div>
+        <h3>뮤지컬 영어</h3>
+        <p>노래·대사·율동으로 영어에 익숙해지는 반. Lv1부터 Lv3까지, 학기 끝엔 무대에 올라요.</p>
+      </article>
+      <article class="cls">
+        <div class="cls-top"><span class="grade"><i style="background:var(--g-up)"></i>초등 고학년</span><span class="num">02</span></div>
+        <h3>스크린 잉글리쉬 · 단원 진도</h3>
+        <p>영상으로 듣고 말하고, 교재 단원 진도로 읽기·쓰기를 다지는 반. Basic · Intermediate.</p>
+      </article>
+      <article class="cls">
+        <div class="cls-top"><span class="grade"><i style="background:var(--g-mid)"></i>중등</span><span class="num">03</span></div>
+        <h3>문법 · 내신 대비</h3>
+        <p>평소엔 Grammar Inside로 문법을, 시험 기간엔 교과서별로 반을 나눠 내신을 준비해요.</p>
+      </article>
+      <article class="cls empty">
+        <div class="cls-top"><span class="grade"><i style="background:var(--g-high)"></i>고등</span><span class="num">04</span></div>
+        <h3><span class="todo">고등반 이름</span></h3>
+        <p class="todo" style="border:0">고등반 소개 — 학력평가 분석, 부교재 대비 등 실제 운영 내용</p>
+      </article>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-      <a href="#news" style="text-decoration: none; border-radius: 24px; background: #F2DF74; padding: 30px; display: flex; flex-direction: column; gap: 10px; color: #17261A">
-        <span style="font-family: GiantsInline; font-size: 20px">WINTER</span>
-        <strong style="font-size: 24px; color: #1B441E">겨울방학 특강 안내</strong>
-        <span style="font-size: 17px; line-height: 1.6">[기간 · 대상 학년 · 신청 방법]</span>
+  </div>
+</section>
+
+<section class="care">
+  <div class="wrap">
+    <div class="head">
+      <h2>수업이 끝나도 <span class="mark">이어지는</span> 관리</h2>
+    </div>
+    <div class="cares">
+      <div>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg></span>
+        <h3>매주 금요일, 위클리 리포트</h3>
+        <p>그 주에 배운 진도와 숙제, 과제 완료 여부를 학부모님 휴대폰으로 보내 드려요.</p>
+      </div>
+      <div>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg></span>
+        <h3>자가진단 + 원장 상담</h3>
+        <p>초5 이상은 학기마다 스스로 공부 습관을 진단하고, 그 결과로 원장 선생님과 1:1 상담해요.</p>
+      </div>
+      <div>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+        <h3>유니크 앱 하나로</h3>
+        <p>리포트, 숙제 안내, 상담 소식을 앱 하나에서 확인해요. 아이폰 · 갤럭시 모두.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stage">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="head"><h2>뮤지컬 <span class="mark">무대</span> 모아 보기</h2></div>
+      <a class="more" href="https://oliva-unique.github.io/musical/">전체 영상 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="stage">
+      <div class="video">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+        <b>2026 할로윈 뮤지컬</b><small>영상 넣을 자리</small>
+      </div>
+      <div class="video">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+        <b>Lv2 발표회</b><small>영상 넣을 자리</small>
+      </div>
+      <div class="video">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+        <b>Lv3 발표회</b><small>영상 넣을 자리</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="news-bg">
+  <div class="wrap">
+    <div class="head">
+      <h2>소식 · 특강 · <span class="mark">설명회</span></h2>
+    </div>
+    <div class="news">
+      <a class="lead" href="#news">
+        <span class="kind">특강</span>
+        <strong>겨울방학 특강 안내</strong>
+        <span><span class="todo">기간 · 대상 학년 · 신청 방법</span></span>
       </a>
-      <a href="#news" style="text-decoration: none; border-radius: 24px; background: #FDFCF4; border: 2px solid #1B441E; padding: 30px; display: flex; flex-direction: column; gap: 10px; color: #17261A">
-        <span style="font-family: GiantsInline; font-size: 20px; color: #3E6B43">INFO</span>
-        <strong style="font-size: 24px; color: #1B441E">학부모 설명회</strong>
-        <span style="font-size: 17px; line-height: 1.6">맞춤 커리큘럼 안내 페이지로 연결 · [날짜]</span>
+      <a href="#news">
+        <span class="kind">설명회</span>
+        <strong>학부모 설명회</strong>
+        <span>맞춤 커리큘럼 안내 페이지로 연결 · <span class="todo">날짜</span></span>
       </a>
-      <a href="#news" style="text-decoration: none; border-radius: 24px; background: #F4CFD3; padding: 30px; display: flex; flex-direction: column; gap: 10px; color: #5A1F2A">
-        <span style="font-family: GiantsInline; font-size: 20px">LEVEL TEST</span>
-        <strong style="font-size: 24px">레벨테스트 신청</strong>
-        <span style="font-size: 17px; line-height: 1.6">구글 폼으로 신청 → 연락 드려요</span>
+      <a href="#news">
+        <span class="kind">신청</span>
+        <strong>레벨테스트 신청</strong>
+        <span>구글 폼으로 신청하시면 연락 드려요</span>
       </a>
     </div>
   </div>
 </section>
 
-<section style="background: #1B441E; color: #FDFCF4; padding: 88px 32px">
-  <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; justify-content: space-between">
-    <div style="flex: 999 1 460px; display: flex; flex-direction: column; gap: 16px">
-      <span style="font-family: Omyu; font-size: 22px; color: #F2DF74">학부모님 필수!</span>
-      <h2 style="margin: 0; font-size: 44px; line-height: 1.3">유니크 앱 받기</h2>
-      <p style="margin: 0; font-size: 18px; line-height: 1.8; opacity: .9">위클리 리포트와 숙제 안내를 알림으로 받아 보세요.</p>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap">
-        <a href="app.html" style="text-decoration: none; background: #FDFCF4; color: #1B441E; padding: 16px 26px; border-radius: 999px; font-size: 18px; font-family: Gumi; font-weight: 400">아이폰에서 받기</a>
-        <a href="app.html" style="text-decoration: none; border: 2px solid #FDFCF4; color: #FDFCF4; padding: 14px 24px; border-radius: 999px; font-size: 18px; font-family: Gumi; font-weight: 400">갤럭시에서 받기</a>
+<section class="app on-green">
+  <div class="wrap">
+    <div class="app-text">
+      <h2>유니크 앱 받기</h2>
+      <p>위클리 리포트와 숙제 안내를 알림으로 받아 보세요.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="app.html">아이폰에서 받기</a>
+        <a class="btn btn-ghost" href="app.html">갤럭시에서 받기</a>
       </div>
     </div>
-    <div style="width: 180px; height: 180px; border-radius: 24px; background: #FDFCF4; color: #1B441E; display: flex; align-items: center; justify-content: center; font-family: Omyu; font-size: 20px; text-align: center">[앱 설치<br>QR 코드]</div>
+    <div class="slot qr">앱 설치<br>QR 코드</div>
   </div>
 </section>
 
-<section id="visit" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 40px">
-  <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px">
-    <span style="font-family: Wonderline; font-size: 52px; color: #1B441E; line-height: 1">Visit us</span>
-    <h2 style="margin: 0; font-size: 40px; color: #1B441E">상담은 언제든 편하게</h2>
-    <dl style="margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 14px 18px; font-size: 18px; line-height: 1.6">
-      <dt style="font-family: Gumi; font-weight: 400; color: #3E6B43">주소</dt><dd style="margin: 0">[사직 주소] 2층 201호</dd>
-      <dt style="font-family: Gumi; font-weight: 400; color: #3E6B43">전화</dt><dd style="margin: 0"><a href="tel:0517910585">051-791-0585</a></dd>
-      <dt style="font-family: Gumi; font-weight: 400; color: #3E6B43">운영 시간</dt><dd style="margin: 0">[평일 운영 시간]</dd>
-      <dt style="font-family: Gumi; font-weight: 400; color: #3E6B43">카카오톡</dt><dd style="margin: 0">[카카오톡 채널 이름]</dd>
-    </dl>
-    <div style="display: flex; gap: 12px; flex-wrap: wrap">
-      <a href="#visit" style="text-decoration: none; background: #1B441E; color: #FDFCF4; padding: 16px 28px; border-radius: 999px; font-size: 18px; font-family: Gumi; font-weight: 400">상담 신청서 쓰기</a>
-      <a href="#visit" style="text-decoration: none; border: 2px solid #1B441E; padding: 14px 26px; border-radius: 999px; font-size: 18px; font-family: Gumi; font-weight: 400">네이버 지도로 보기</a>
+<section id="visit">
+  <div class="wrap visit">
+    <div class="visit-text">
+      <h2>상담은 언제든 <span class="mark">편하게</span></h2>
+      <dl>
+        <dt>주소</dt><dd><span class="todo">사직 주소</span> 2층 201호</dd>
+        <dt>전화</dt><dd><a href="tel:0517910585">051-791-0585</a></dd>
+        <dt>운영 시간</dt><dd><span class="todo">평일 운영 시간</span></dd>
+        <dt>카카오톡</dt><dd><span class="todo">카카오톡 채널 이름</span></dd>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-primary" href="#visit">상담 신청서 쓰기</a>
+        <a class="btn btn-ghost" href="#visit">네이버 지도로 보기</a>
+      </div>
     </div>
+    <div class="slot map">지도 이미지</div>
   </div>
-  <div style="flex: 1 1 420px; min-height: 360px; border-radius: 28px; background: #DCE5C9; display: flex; align-items: center; justify-content: center; font-family: Omyu; font-size: 24px; color: #1B441E">[지도 이미지]</div>
 </section>
+</main>
 
-<footer style="border-top: 2px solid #1B441E; padding: 40px 32px 56px">
-  <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
-    <img src="assets/stack.svg" alt="UNIQUE ENGLISH" style="height: 96px">
-    <nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 16px">
+<footer>
+  <div class="wrap">
+    <img src="assets/stack.svg" alt="UNIQUE ENGLISH">
+    <nav aria-label="하단 메뉴">
       <a href="privacy.html">개인정보처리방침</a>
       <a href="app.html">고객지원</a>
-      <span style="color: #4A5A4E">[사업자 정보 · 학원 등록번호]</span>
+      <span class="todo">사업자 정보 · 학원 등록번호</span>
     </nav>
   </div>
 </footer>
 
-</div>
 </body>
 </html>
